@@ -221,8 +221,8 @@ write('privacy.html', page('privacy.html', PRIVACY['title'], PRIVACY['desc'],
 # ---------- service pages ----------
 for s in SERVICES:
     secs = ''.join(f'<h2>{e(h)}</h2>' + ''.join(f'<p>{e(t)}</p>' for t in ps) for h, ps in s['sections'])
-    bh, bl = s['bullets']
-    bullets = f'<h2>{e(bh)}</h2><ul class="ticks">' + ''.join(f'<li>{e(b)}</li>' for b in bl) + '</ul>'
+    bh, bl = s.get('bullets') or ('', [])
+    bullets = (f'<h2>{e(bh)}</h2><ul class="ticks">' + ''.join(f'<li>{e(b)}</li>' for b in bl) + '</ul>') if bl else ''
     faq = '<h2>Veelgestelde vragen</h2><div class="faq">' + ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in s['faq']) + '</div>'
     body = f'''{hero_small(s['h1'], s['lead'])}
 <section class="section"><div class="container narrow">
