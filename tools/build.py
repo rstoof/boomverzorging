@@ -228,6 +228,6 @@ for s in SERVICES:
 # ---------- 404 ----------
 nf = page('404.html', 'Pagina niet gevonden | Groene Boomverzorging', 'Deze pagina bestaat niet. Bel 06 26 01 89 28 of ga naar de diensten.',
     hero_small('Pagina niet gevonden', 'Deze pagina bestaat niet (meer).') + f'<section class="section"><div class="container narrow"><p>Zoekt u boomverzorging in Abcoude? Bekijk onze <a href="diensten.html">diensten</a> of bel direct.</p><p><a class="btn btn-solid" href="tel:{TEL}">Bel {TELDISP}</a></p></div></section>')
-nf = nf.replace('<link rel="canonical" href="https://boomverzorging.green/404.html">', '<meta name="robots" content="noindex">')
+nf = nf.replace('<link rel="canonical" href="https://boomverzorging.green/404.html">', '<base href="/">\n<meta name="robots" content="noindex">')
 write('404.html', nf)
 print('ok')

@@ -178,7 +178,8 @@ PRIVACY = dict(
             'De website staat op GitHub Pages. GitHub kan om technische redenen IP-adressen van bezoekers vastleggen. Daar hebben wij geen invloed op. Kijk voor details in de privacyverklaring van GitHub.',
         ]),
         ('Als u belt of mailt', [
-            'Belt of mailt u ons, dan gebruiken wij uw gegevens alleen om uw vraag te beantwoorden en de klus te plannen. Wij delen ze niet met anderen.',
+            'Belt, mailt of appt u ons, dan gebruiken wij uw gegevens alleen om uw vraag te beantwoorden en de klus te plannen. Wij delen ze niet met anderen.',
+            'WhatsApp-berichten lopen via WhatsApp (Meta) en vallen onder de privacyvoorwaarden van WhatsApp.',
         ]),
         ('Uw rechten', [
             'U kunt vragen welke gegevens wij van u hebben, en vragen om ze te verwijderen. Mail naar janstoof@live.nl.',
