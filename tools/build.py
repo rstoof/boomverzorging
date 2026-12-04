@@ -235,4 +235,11 @@ nf = page('404.html', 'Pagina niet gevonden | Groene Boomverzorging', 'Deze pagi
     hero_small('Pagina niet gevonden', 'Deze pagina bestaat niet (meer).') + f'<section class="section"><div class="container narrow"><p>Zoekt u boomverzorging in Abcoude? Bekijk onze <a href="diensten.html">diensten</a> of bel direct.</p><p><a class="btn btn-solid" href="tel:{TEL}">Bel {TELDISP}</a></p></div></section>')
 nf = nf.replace('<link rel="canonical" href="https://boomverzorging.green/404.html">', '<base href="/">\n<meta name="robots" content="noindex">')
 write('404.html', nf)
+# ---------- redirects for old WordPress URLs (trailing-slash paths) ----------
+for old, new in [('diensten', 'diensten.html'), ('contact', 'contact.html')]:
+    os.makedirs(f'{ROOT}/{old}', exist_ok=True)
+    open(f'{ROOT}/{old}/index.html', 'w').write(
+        f'<!DOCTYPE html>\n<html lang="nl"><head><meta charset="UTF-8"><title>Doorverwijzing | {NAME}</title>\n'
+        f'<link rel="canonical" href="{BASE}/{new}">\n<meta http-equiv="refresh" content="0; url=/{new}">\n'
+        f'<meta name="robots" content="noindex"></head>\n<body><p>Deze pagina is verplaatst naar <a href="/{new}">{BASE}/{new}</a>.</p></body></html>\n')
 print('ok')
