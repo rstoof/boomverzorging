@@ -7,7 +7,7 @@ ROOT = os.path.dirname(HERE)
 BASE = 'https://boomverzorging.green'
 TEL, TELDISP = '+31626018928', '06 26 01 89 28'
 WA = 'https://wa.me/31626018928?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20een%20boom.'
-KVK = '30095021'  # to be confirmed by the owner
+KVK = '30095021'
 # Cookieless analytics: put your GoatCounter site code here (https://CODE.goatcounter.com). Empty = no tracking.
 GOATCOUNTER = ''
 MAIL = 'janstoof@live.nl'
