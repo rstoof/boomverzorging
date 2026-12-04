@@ -96,7 +96,7 @@ def page(path, title, desc, body, active=None, ld=(), og_image='og-image.jpg'):
 <div><h2>Diensten</h2><ul>{svc}</ul></div>
 <div><h2>Meer</h2><ul><li><a href="werkgebied.html">Werkgebied</a></li><li><a href="about.html">Over ons</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
 </div>
-<p class="footer-bottom">&copy; 2026 {NAME} &middot; KvK {KVK} &middot; Ma t/m zo, niet bij regen.</p>
+<p class="footer-bottom">&copy; 2026 {NAME} &middot; KvK {KVK} &middot; Bereikbaar ma t/m zo. Werken doen we niet bij regen.</p>
 </div></footer>
 <div class="callbar"><a href="tel:{TEL}">Bel {TELDISP}</a><a href="{WA}">WhatsApp</a></div>
 <script src="js/main.js"></script>
@@ -110,7 +110,7 @@ def write(path, content):
 def cta(text='Bel voor een vrijblijvende prijsindicatie'):
     return (f'<div class="cta-band"><h2>{text}</h2><p>Stuur eventueel eerst een paar foto\'s van de boom per e-mail of bel direct.</p>'
             f'<a class="btn btn-solid" href="tel:{TEL}">Bel {TELDISP}</a>'
-            f'<p class="sub"><a href="{WA}">Stuur een WhatsApp</a> of mail naar <a href="mailto:{MAIL}">{MAIL}</a>. Wij werken maandag t/m zondag, niet bij regen.</p></div>')
+            f'<p class="sub"><a href="{WA}">Stuur een WhatsApp</a> of mail naar <a href="mailto:{MAIL}">{MAIL}</a>. Wij zijn bereikbaar van maandag t/m zondag. Werken doen we niet bij regen.</p></div>')
 
 def hero_small(h1, p):
     return f'<section class="hero hero-small"><div class="container"><h1>{e(h1)}</h1><p>{e(p)}</p></div></section>'
@@ -121,7 +121,7 @@ index_body = f'''<section class="hero"><div class="container">
 <h1>Boomverzorging Abcoude: bomen snoeien en kappen</h1>
 <p>Wij snoeien, kappen en frezen stobben in Abcoude, Amsterdam en Utrecht. Met elektrische kettingzagen: stiller dan benzinezagen.</p>
 <div class="hero-buttons"><a class="btn btn-call" href="tel:{TEL}">Bel {TELDISP}</a><a class="btn btn-outline" href="{WA}">WhatsApp</a></div>
-<p class="hero-note">Maandag t/m zondag bereikbaar, niet bij regen.</p>
+<p class="hero-note">Maandag t/m zondag bereikbaar. Werken doen we niet bij regen.</p>
 </div></section>
 <section class="section"><div class="container"><h2 class="center">Wat kunnen wij voor u doen?</h2><div class="cards">{cards}</div></div></section>
 <section class="section section-soft"><div class="container"><div class="split"><div>
@@ -183,7 +183,7 @@ write('about.html', page('about.html', 'Over ons | Groene Boomverzorging Abcoude
 c_body = f'''{hero_small('Contact', 'Bel ons voor een prijsindicatie of afspraak')}
 <section class="section"><div class="container narrow">
 <div class="contact-grid">
-<div class="contact-card"><h2>Bel ons</h2><p class="big"><a href="tel:{TEL}">{TELDISP}</a></p><p>Maandag t/m zondag, niet bij regen</p></div>
+<div class="contact-card"><h2>Bel ons</h2><p class="big"><a href="tel:{TEL}">{TELDISP}</a></p><p>Maandag t/m zondag bereikbaar, ook bij regen</p></div>
 <div class="contact-card"><h2>WhatsApp</h2><p class="big"><a href="{WA}">06 26 01 89 28</a></p><p>Stuur een bericht of foto's</p></div>
 <div class="contact-card"><h2>Mail ons</h2><p class="big"><a href="mailto:{MAIL}">{MAIL}</a></p><p>Stuur gerust foto's van de boom mee</p></div>
 <div class="contact-card"><h2>Adres</h2><p>Hollandse Kade 16<br>1391 JD Abcoude</p></div>
