@@ -41,6 +41,7 @@ BUSINESS = {
     "logo": BASE + "/Groene_boomverzorging.png",
     "address": {"@type": "PostalAddress", "streetAddress": "Hollandse Kade 16", "postalCode": "1391 JD",
                 "addressLocality": "Abcoude", "addressCountry": "NL"},
+    "geo": {"@type": "GeoCoordinates", "latitude": 52.2789207, "longitude": 4.9733262},  # OpenStreetMap, house-level match
     "areaServed": [{"@type": "City", "name": "Abcoude"}, {"@type": "City", "name": "Amsterdam"}, {"@type": "City", "name": "Utrecht"}],
     "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s['nav'], "url": f"{BASE}/{s['slug']}.html"}} for s in SERVICES],
 }
