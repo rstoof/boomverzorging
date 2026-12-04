@@ -1,0 +1,1 @@
+Prata (Eben Sorkin) and Manrope (Mikhail Sharanda) are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). Latin subsets, obtained from Google Fonts and served from this site, so visitors' browsers do not contact Google.
