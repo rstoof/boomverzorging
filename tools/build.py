@@ -104,8 +104,13 @@ def page(path, title, desc, body, active=None, ld=(), og_image='og-image.jpg'):
 </html>
 '''
 
+import re
+def typo(h):
+    parts = re.split(r'(<script.*?</script>|<[^>]+>)', h, flags=re.S)
+    return ''.join(x if x.startswith('<') else re.sub(r"(?<=\w)'(?=\w)", '\u2019', x) for x in parts)
+
 def write(path, content):
-    open(f'{ROOT}/{path}', 'w').write(content)
+    open(f'{ROOT}/{path}', 'w').write(typo(content))
 
 def cta(text='Bel voor een vrijblijvende prijsindicatie'):
     return (f'<div class="cta-band"><h2>{text}</h2><p>Stuur eventueel eerst een paar foto\'s van de boom per e-mail of bel direct.</p>'
@@ -140,7 +145,7 @@ write('index.html', page('index.html', 'Boomverzorging Abcoude | Bomen snoeien e
     index_body, 'index.html', [BUSINESS, {"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": BASE + "/"}]))
 
 # ---------- diensten ----------
-rows = ''.join(f'<a class="card" href="{s["slug"]}.html">{img(s["img"], s["alt"])}<div class="card-body"><h3>{e(s["nav"])}</h3><p>{e(s["lead"])}</p></div></a>' for s in SERVICES)
+rows = ''.join(f'<a class="card" href="{s["slug"]}.html">{img(s["img"], s["alt"])}<div class="card-body"><h2>{e(s["nav"])}</h2><p>{e(s["lead"])}</p></div></a>' for s in SERVICES)
 d_body = f'''{hero_small('Diensten', 'Snoeien, rooien, stobben frezen en bomen laten beoordelen')}
 <section class="section"><div class="container"><div class="cards">{rows}</div>
 <div class="narrow" style="margin-top:2.5rem"><h2>Boomverzorging in het algemeen</h2>
