@@ -14,3 +14,12 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
+// Count clicks on call / WhatsApp / mail links (only if GoatCounter is loaded)
+document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    var h = a.getAttribute('href');
+    var kind = h.indexOf('tel:') === 0 ? 'klik-bel' : h.indexOf('wa.me') > -1 ? 'klik-whatsapp' : h.indexOf('mailto:') === 0 ? 'klik-mail' : null;
+    if (kind) window.goatcounter.count({ path: kind + ' ' + location.pathname, title: kind, event: true });
+});
