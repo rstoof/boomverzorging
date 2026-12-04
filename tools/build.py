@@ -96,7 +96,7 @@ def page(path, title, desc, body, active=None, ld=(), og_image='og-image.jpg'):
 <div><h2>Diensten</h2><ul>{svc}</ul></div>
 <div><h2>Meer</h2><ul><li><a href="werkgebied.html">Werkgebied</a></li><li><a href="about.html">Over ons</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
 </div>
-<p class="footer-bottom">&copy; 2026 {NAME} &middot; KvK {KVK} &middot; Bereikbaar ma t/m zo. Werken doen we niet bij regen.</p>
+<p class="footer-bottom">&copy; 2026 {NAME}. KvK {KVK}.<br>Bereikbaar ma t/m zo. Werken doen we niet bij regen.</p>
 </div></footer>
 <div class="callbar"><a href="tel:{TEL}">Bel {TELDISP}</a><a href="{WA}">WhatsApp</a></div>
 <script src="js/main.js"></script>
