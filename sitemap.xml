@@ -1,27 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-        <loc>https://boomverzorging.green/</loc>
-        <lastmod>2025-10-05</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>1.0</priority>
-    </url>
-    <url>
-        <loc>https://boomverzorging.green/diensten.html</loc>
-        <lastmod>2025-10-05</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://boomverzorging.green/about.html</loc>
-        <lastmod>2025-10-05</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://boomverzorging.green/contact.html</loc>
-        <lastmod>2025-10-05</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
+  <url><loc>https://boomverzorging.green/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://boomverzorging.green/diensten.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://boomverzorging.green/bomen-snoeien.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://boomverzorging.green/bomen-rooien.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://boomverzorging.green/stobbenfrezen.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://boomverzorging.green/boominspectie.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://boomverzorging.green/werkgebied.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://boomverzorging.green/about.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://boomverzorging.green/contact.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://boomverzorging.green/privacy.html</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
