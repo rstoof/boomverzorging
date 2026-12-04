@@ -67,9 +67,7 @@ SERVICES = [
         bullets=('Goed om te weten', [
             'Vraag bij de gemeente of u een vergunning nodig heeft.',
             'Zorg voor een vrije toegang tot de boom.',
-            'Haal voertuigen en losse spullen weg uit de buurt.',
             'Zeg het als er kabels of leidingen in de buurt lopen.',
-            'We werken van maandag tot en met zondag, behalve bij regen.',
         ]),
         faq=[
             ('Wat kost het rooien van een boom?',
@@ -78,8 +76,6 @@ SERVICES = [
              'Dat kan, maar het hangt af van de boom en de plek. Vraag het bij uw gemeente voordat u een afspraak met ons maakt.'),
             ('Wordt de stobbe ook weggehaald?',
              'Niet automatisch. Na het vellen blijft de stobbe staan. We kunnen hem apart frezen als u dat wilt.'),
-            ('Ruimt u alles op?',
-             'Ja. We hakselen de takken en voeren hout en afval af. Wilt u iets zelf houden, zeg het dan vooraf.'),
         ],
     ),
     dict(
