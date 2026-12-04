@@ -77,6 +77,8 @@ def page(path, title, desc, body, active=None, ld=(), og_image='og-image.jpg'):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/{og_image}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/prata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 {lds}</head>
 <body>
@@ -122,21 +124,25 @@ def hero_small(h1, p):
     return f'<section class="hero hero-small"><div class="container"><h1>{e(h1)}</h1><p>{e(p)}</p></div></section>'
 
 # ---------- index ----------
-cards = ''.join(f'<a class="card" href="{s["slug"]}.html">{img(s["img"], s["alt"])}<div class="card-body"><h3>{e(s["nav"])}</h3><p>{e(s["lead"])}</p></div></a>' for s in SERVICES)
-index_body = f'''<section class="hero"><div class="container">
+def index_rows(tag):
+    return '<ul class="index">' + ''.join(
+        f'<li><a class="row" href="{s["slug"]}.html">{img(s["img"], s["alt"], cls="row-thumb")}<div><{tag} class="row-title">{e(s["nav"])}</{tag}><p>{e(s["lead"])}</p></div></a></li>'
+        for s in SERVICES) + '</ul>'
+cards = index_rows('h3')
+index_body = f'''<section class="hero"><div class="container hero-grid"><div class="hero-text">
 <h1>Boomverzorging Abcoude: bomen snoeien en kappen</h1>
-<p>Wij snoeien, kappen en frezen stobben in Abcoude, Amsterdam en Utrecht. Met elektrische kettingzagen: stiller dan benzinezagen.</p>
+<p class="lead">Wij snoeien, kappen en frezen stobben in Abcoude, Amsterdam en Utrecht. Met elektrische kettingzagen: stiller dan benzinezagen.</p>
 <div class="hero-buttons"><a class="btn btn-call" href="tel:{TEL}">Bel {TELDISP}</a><a class="btn btn-outline" href="{WA}">WhatsApp</a></div>
 <p class="hero-note">Maandag t/m zondag bereikbaar. Werken doen we niet bij regen.</p>
-</div></section>
-<section class="section"><div class="container"><h2 class="center">Wat kunnen wij voor u doen?</h2><div class="cards">{cards}</div></div></section>
+</div><figure class="hero-photo photo">{img('lifting_treetop.jpeg', 'Een kraan tilt een boomtop weg tussen de woonhuizen', lazy=False)}<figcaption>Een boomtop wordt met een kraan weggetild tussen de woonhuizen.</figcaption></figure></div></section>
+<section class="section"><div class="container"><h2>Wat kunnen wij voor u doen?</h2>{cards}</div></section>
 <section class="section section-soft"><div class="container"><div class="split"><div>
 <h2>Stil en schoon werken</h2>
 <p>Wij werken met elektrische kettingzagen en rijden in een elektrische auto. Dat scheelt lawaai voor u en uw buren.</p>
 <ul class="ticks"><li>Takken gaan door de hakselaar, het afval wordt afgevoerd</li><li>U belt rechtstreeks met ons</li><li>Ook voor een kleine klus</li></ul>
 <a class="btn btn-solid" href="tel:{TEL}">Bel {TELDISP}</a></div>
 <div>{img('electrische_zaag_op_stam.jpeg', 'Accu-kettingzaag op een zaagstuk van een boomstam', cls='photo')}</div></div></div></section>
-<section class="section"><div class="container"><h2 class="center">Zo ziet het werk eruit</h2><div class="gallery">
+<section class="section"><div class="container"><h2>Zo ziet het werk eruit</h2><div class="gallery">
 {img('lifting_treetop.jpeg', 'Een kraan tilt een boomtop weg tussen de woonhuizen')}
 {img('mini_hakselaar.jpeg', 'Hakselaar naast een berg houtsnippers')}
 {img('verwerking_takken_resten.jpg', 'Geveld boom in een tuin naast een vrachtwagen met kraan')}
@@ -146,10 +152,10 @@ write('index.html', page('index.html', 'Boomverzorging Abcoude | Bomen snoeien e
     index_body, 'index.html', [BUSINESS, {"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": BASE + "/"}]))
 
 # ---------- diensten ----------
-rows = ''.join(f'<a class="card" href="{s["slug"]}.html">{img(s["img"], s["alt"])}<div class="card-body"><h2>{e(s["nav"])}</h2><p>{e(s["lead"])}</p></div></a>' for s in SERVICES)
+rows = index_rows('h2')
 d_body = f'''{hero_small('Diensten', 'Snoeien, rooien, stobben frezen en bomen laten beoordelen')}
-<section class="section"><div class="container"><div class="cards">{rows}</div>
-<div class="narrow" style="margin-top:2.5rem"><h2>Boomverzorging in het algemeen</h2>
+<section class="section"><div class="container">{rows}
+<div class="gap-top"><h2>Boomverzorging in het algemeen</h2>
 <p>Staat uw vraag er niet bij, bijvoorbeeld een boom die kwijnt of takken die over de schutting groeien? Bel ons, dan kijken we wat er nodig is.</p></div>
 {cta()}</div></section>'''
 write('diensten.html', page('diensten.html', 'Diensten: snoeien, rooien, stobben frezen | Abcoude',
