@@ -23,13 +23,6 @@ SERVICES = [
                 'Van ongeveer half maart tot half juli broeden er vogels in bomen. In die periode zijn er beperkingen voor snoeien. Bel ons gerust, dan bespreken we wat er kan.',
             ]),
         ],
-        bullets=('Wat u vooraf kunt doen', [
-            'Zet auto\'s en tuinmeubels weg bij de boom.',
-            'Zorg dat wij met de auto en de hakselaar in de buurt van de boom kunnen komen.',
-            'Bedenk welke takken u hinderen en laat dat zien.',
-            'Meld het als de boom bij de buren staat of overhangt.',
-            'Heeft u foto\'s? Stuur ze mee, dan weten we sneller wat nodig is.',
-        ]),
         faq=[
             ('Wat kost het snoeien van een boom?',
              'Dat hangt af van de grootte van de boom, de bereikbaarheid en de hoeveelheid afval. Bel ons of stuur foto\'s, dan geven we een indicatie.'),
